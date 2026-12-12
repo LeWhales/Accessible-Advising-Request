@@ -12,30 +12,30 @@
     <h1> Accessible Advising Request</h1>
     <p>Fields marked “required” must be completed.</p>
 </main>
-
-<form>
+<form id="advising-form" novalidate>
+    <p id="errors" role="alert"></p>
     <div>
         <label for="Student-name">your name</label>
-        <input id="Student-name" name="Student-name" type="text" autocomplete="name" required>required
+        <input id="Student-name" name="Student-name" type="text" required>required
 
     </div>
     <div>
-        <label for="Student-Email">your email</label>
-        <input id="Student-email" email="Student-email" type="text" autocomplete="email" required>required
+        <label for="Student-email">your email</label>
+        <input id="Student-email" name="Student-email" type="email" required>required
     </div>
 
 
     <div>
         <label for="Student-field">your field </label>
-        <input id="Student-field" email="Student-field" type="text" autocomplete="field" required>required
+        <input id="Student-field" name="Student-field" type="text" required>required
     </div>
     <div>
         <label for="Day-schedule">Day to schedule </label>
-        <input id="Day-schedule" Day="Day-schedule" type="text" autocomplete="Day" required>required
+        <input id="Day-schedule" name="Day-schedule" type="date" required>required
     </div>
     <div>
         <label for="Time-schedule">Time schedule </label>
-        <input id="Time-schedule" schedule="Time-schedule" type="text" autocomplete="schedule" required>required
+        <input id="Time-schedule" name="Time-schedule" type="time" required>required
     </div>
     <button type="submit">enter</button>
 </form>
