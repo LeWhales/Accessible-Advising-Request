@@ -12,7 +12,7 @@ function validateRegistration(raw) {
     const errors = {}
     const summary = []
 
-    if (name <= 2) {
+    if (name.length <= 2) {
         errors.name = "Enter at least two characters.";
     };
     if (!/^\S+@\S+\.\S+$/.test(email)) {
