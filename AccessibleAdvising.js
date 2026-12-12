@@ -3,7 +3,6 @@ const email = document.querySelector("#Student-email");
 const field = document.querySelector("#Student-field");
 const time = document.querySelector("#Time-schedule");
 const date = document.querySelector("#Day-schedule");
-
 function validateRegistration(raw) {
     const name = String(raw.name ?? "").trim();
     const email = String(raw.email ?? "").trim();
@@ -13,12 +12,12 @@ function validateRegistration(raw) {
     const errors = {}
     const summary = []
 
-    if (name.length <= 2) {
+    if (name <= 2) {
         errors.name = "Enter at least two characters.";
     };
     if (!/^\S+@\S+\.\S+$/.test(email)) {
-  errors.email = "Enter a valid email address.";
-}; {
+        errors.email = "Enter a valid email address.";
+    } {
         errors.email = "Enter a valid email address.";
     }
 
@@ -33,13 +32,20 @@ function validateRegistration(raw) {
     if (!time) {
         errors.time = "Select an appointment time.";
     }
-     if (date && time) {
+    if (date && time) {
         const selectedDate = new Date(`${date}T${time}`);
         if (Number.isNaN(selectedDate.getTime())) {
             errors.time = "Enter a valid date and time.";
         }
+    }
+
+    for (const [fieldName, message] of Object.entries(errors)) {
+        summary.push({ field: fieldName, message });
+    }
+
     return {
         valid: summary.length === 0,
         errors,
         summary
     };
+}
