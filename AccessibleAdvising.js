@@ -35,7 +35,9 @@ function validateRegistration(raw) {
     if (date && time) {
         const selectedDate = new Date(`${date}T${time}`);
         if (Number.isNaN(selectedDate.getTime())) {
-            errors.time = "Enter a valid date and time.";
+            errors.time = "Enter a valid date and time.";} else if (selectedDate <= now) {
+            errors.time = "Choose an appointment in the future.";
+        }
         }
     }
 
