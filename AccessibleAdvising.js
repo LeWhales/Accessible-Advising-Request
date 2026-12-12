@@ -16,41 +16,41 @@ function validateRegistration(raw) {
     const summary = []
 
     form.addEventListener("submit", event => {
-        if (name.length <= 2) {
-            errors.name = "Enter at least two characters.";
-        };
-        if (!/^\S+@\S+\.\S+$/.test(email)) {
-            errors.email = "Enter a valid email address.";
-        }
-        if (!field) {
-            errors.field = "Select an advising field.";
-        }
+        if(name.length <= 2) {
+        errors.name = "Enter at least two characters.";
+    };
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+        errors.email = "Enter a valid email address.";
+    }
+    if (!field.event || field === "Select an advising field") {
+        errors.field = "Select an advising field.";
+    }
 
-        if (!date) {
-            errors.date = "Select an appointment date.";
-        }
+    if (!date) {
+        errors.date = "Select an appointment date.";
+    }
 
-        if (!time) {
-            errors.time = "Select an appointment time.";
-        }
+    if (!time) {
+        errors.time = "Select an appointment time.";
+    }
 
-        if (date && time) {
-            const selectedDate = new Date(`${date}T${time}`);
-            if (Number.isNaN(selectedDate.getTime())) {
-                errors.time = "Enter a valid date and time.";
-            } else if (selectedDate <= now) {
-                errors.time = "Choose an appointment in the future.";
-            }
+    if (date && time) {
+        const selectedDate = new Date(`${date}T${time}`);
+        if (Number.isNaN(selectedDate.getTime())) {
+            errors.time = "Enter a valid date and time.";
+        } else if (selectedDate <= now) {
+            errors.time = "Choose an appointment in the future.";
         }
-        for (const [fieldName, message] of Object.entries(errors)) {
-            summary.push({ field: fieldName, message });
-        }
-        return {
-            valid: summary.length === 0,
-            errors,
-            summary
-        }
-    });
+    }
+    for (const [fieldName, message] of Object.entries(errors)) {
+        summary.push({ field: fieldName, message });
+    }
+    return {
+        valid: summary.length === 0,
+        errors,
+        summary
+    }
+});
 }
 document.querySelector("form").addEventListener("submit", event => {
     const result = validateRegistration({
@@ -66,6 +66,5 @@ document.querySelector("form").addEventListener("submit", event => {
 
     if (!result.valid) event.preventDefault();
 });
-
 
 
