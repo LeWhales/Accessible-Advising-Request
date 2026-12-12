@@ -1,10 +1,4 @@
-const name = document.querySelector("#Student-name");
-const email = document.querySelector("#Student-email");
-const field = document.querySelector("#Student-field");
-const time = document.querySelector("#Time-schedule");
-const date = document.querySelector("#Day-schedule");
-
-
+const form = document.querySelector("#advising-form");
 
 function validateRegistration(raw) {
     const name = String(raw.name ?? "").trim();
@@ -21,7 +15,7 @@ function validateRegistration(raw) {
     if (!/^\S+@\S+\.\S+$/.test(email)) {
         errors.email = "Enter a valid email address.";
     }
-    if (!field.event || field === "Select an advising field") {
+    if (!field) {
         errors.field = "Select an advising field.";
     }
 
@@ -35,6 +29,7 @@ function validateRegistration(raw) {
 
     if (date && time) {
         const selectedDate = new Date(`${date}T${time}`);
+        const now = new Date();
         if (Number.isNaN(selectedDate.getTime())) {
             errors.time = "Enter a valid date and time.";
         } else if (selectedDate <= now) {
@@ -51,7 +46,9 @@ function validateRegistration(raw) {
     }
 }
 
-document.querySelector("form").addEventListener("submit", event => {
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
     const result = validateRegistration({
         name: document.querySelector("#Student-name").value,
         email: document.querySelector("#Student-email").value,
@@ -61,9 +58,9 @@ document.querySelector("form").addEventListener("submit", event => {
     });
 
     document.querySelector("#errors").textContent =
-        result.summary.map(error => error.message).join(" ");
-
-    if (!result.valid) event.preventDefault();
+        result.valid
+            ? "Your request is valid."
+            : result.summary.map(error => error.message).join(" ");
 });
 
 
