@@ -47,9 +47,9 @@ function validateRegistration(raw,now) {
         summary
     }
 });
-}
+
 document.querySelector("form").addEventListener("submit", event => {
-    const result = validateRegistration({
+    const result = validateRegistration({ ... }, new Date());
         name: document.querySelector("#Student-name").value,
         email: document.querySelector("#Student-email").value,
         field: document.querySelector("#Student-field").value,
