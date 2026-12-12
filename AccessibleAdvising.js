@@ -6,7 +6,7 @@ const date = document.querySelector("#Day-schedule");
 
 
 
-function validateRegistration(raw) {
+function validateRegistration(raw,now) {
     const name = String(raw.name ?? "").trim();
     const email = String(raw.email ?? "").trim();
     const field = String(raw.field ?? "").trim();
@@ -15,10 +15,6 @@ function validateRegistration(raw) {
     const errors = {}
     const summary = []
 
-    form.addEventListener("submit", event => {
-        if(name.length <= 2) {
-        errors.name = "Enter at least two characters.";
-    };
     if (!/^\S+@\S+\.\S+$/.test(email)) {
         errors.email = "Enter a valid email address.";
     }
