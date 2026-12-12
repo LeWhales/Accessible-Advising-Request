@@ -3,7 +3,7 @@ const email = document.querySelector("#Student-email");
 const field = document.querySelector("#Student-field");
 const time = document.querySelector("#Time-schedule");
 const date = document.querySelector("#Day-schedule");
-function validateRegistration(raw, now = new Date()) {
+function validateRegistration(raw) {
     const name = String(raw.name ?? "").trim();
     const email = String(raw.email ?? "").trim();
     const field = String(raw.field ?? "").trim();
